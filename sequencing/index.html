@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTranslate — DNA/RNA Sequence Translator</title>
+    <meta name="description" content="A powerful, browser-based DNA and RNA sequence to amino acid translator. Upload CSV files or paste sequences for instant codon translation, GC content analysis, and FASTA export.">
+    <meta name="keywords" content="DNA translator, RNA translator, codon table, amino acid, bioinformatics, sequence analysis, GC content, FASTA export">
+    <meta name="theme-color" content="#0a0e1a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-dots"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-brand">
+            <svg class="nav-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="2.5" fill="none"/>
+                <path d="M10 10 C10 22, 22 22, 22 10" stroke="url(#logo-grad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M10 22 C10 10, 22 10, 22 22" stroke="url(#logo-grad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <circle cx="12" cy="14" r="1.5" fill="#6ee7b7"/>
+                <circle cx="20" cy="14" r="1.5" fill="#818cf8"/>
+                <circle cx="14" cy="18" r="1.5" fill="#818cf8"/>
+                <circle cx="18" cy="18" r="1.5" fill="#6ee7b7"/>
+                <defs>
+                    <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+                        <stop offset="0%" stop-color="#818cf8"/>
+                        <stop offset="100%" stop-color="#6ee7b7"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="brand-text">BioTranslate</span>
+        </div>
+        <div class="nav-links">
+            <a href="#translator" class="nav-link">Translator</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="nav-link nav-link-external">
+                GitHub
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Open-Source Bioinformatics Tool
+            </div>
+            <h1>Translate <span class="gradient-text">DNA & RNA</span> Sequences<br>Into Amino Acids</h1>
+            <p class="hero-subtitle">Upload CSV files or paste sequences directly. Get instant codon translation, GC content analysis, reverse complement, and FASTA export — all in your browser.</p>
+            <div class="hero-actions">
+                <a href="#translator" class="btn btn-primary" id="hero-cta">
+                    Start Translating
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="#features" class="btn btn-ghost" id="hero-features-btn">View Features</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="dna-helix">
+                <div class="strand strand-1"></div>
+                <div class="strand strand-2"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Translator Section -->
+    <main id="translator">
+        <div class="section-header">
+            <h2>Sequence <span class="gradient-text">Translator</span></h2>
+            <p>Paste nucleotide sequences or upload a CSV file to begin analysis.</p>
+        </div>
+
+        <div class="translator-grid">
+            <!-- Input Card -->
+            <div class="card card-input" id="input-card">
+                <div class="card-header">
+                    <div class="card-icon card-icon-input">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5C3 3.89543 3.89543 3 5 3H15C16.1046 3 17 3.89543 17 5V15C17 16.1046 16.1046 17 15 17H5C3.89543 17 3 16.1046 3 15V5Z" stroke="currentColor" stroke-width="1.5"/><path d="M7 7H13M7 10H13M7 13H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Input</h3>
+                </div>
+
+                <div class="input-group">
+                    <label for="file-input" class="input-label">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 10V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.3333 5.33333L8 2L4.66667 5.33333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Upload CSV File
+                    </label>
+                    <div class="file-drop-zone" id="file-drop-zone">
+                        <input type="file" id="file-input" accept=".csv" hidden>
+                        <div class="drop-content">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" class="drop-icon"><path d="M28 20V25.3333C28 26.0406 27.719 26.7189 27.219 27.219C26.7189 27.719 26.0406 28 25.3333 28H6.66667C5.95942 28 5.28115 27.719 4.78105 27.219C4.28095 26.7189 4 26.0406 4 25.3333V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.6667 10.6667L16 4L9.33333 10.6667" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 4V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <p>Drop your CSV file here or <span class="drop-browse">browse</span></p>
+                            <span class="drop-hint">Accepts .csv files with sequences</span>
+                        </div>
+                        <div class="file-selected" id="file-selected" hidden>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.3333 4L6 11.3333L2.66667 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span id="file-name"></span>
+                            <button class="file-remove" id="file-remove" type="button">&times;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider">
+                    <span>or</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="sequence-text" class="input-label">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.3333 2H2.66667C1.93029 2 1.33333 2.59695 1.33333 3.33333V12.6667C1.33333 13.403 1.93029 14 2.66667 14H13.3333C14.0697 14 14.6667 13.403 14.6667 12.6667V3.33333C14.6667 2.59695 14.0697 2 13.3333 2Z" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.33333H12M4 8H12M4 10.6667H8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                        Paste Sequences
+                    </label>
+                    <textarea id="sequence-text" rows="8" placeholder="ATGCGATCGATCG&#10;AUGCGAUCGAUCG&#10;TTACGATCGATCG" spellcheck="false"></textarea>
+                    <span class="input-hint">Enter one sequence per line. Supports both DNA (ATCG) and RNA (AUCG).</span>
+                </div>
+
+                <button id="translate-btn" class="btn btn-primary btn-translate">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2.25 9H15.75M15.75 9L11.25 4.5M15.75 9L11.25 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Translate Sequences
+                </button>
+            </div>
+
+            <!-- Output Card -->
+            <div class="card card-output" id="output-card">
+                <div class="card-header">
+                    <div class="card-icon card-icon-output">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="1.5"/><path d="M10 7V10L12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Results</h3>
+                </div>
+
+                <div id="output" class="output-area">
+                    <div class="output-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 4L24 44" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.3"/>
+                            <circle cx="24" cy="12" r="3" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                            <circle cx="24" cy="24" r="3" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                            <circle cx="24" cy="36" r="3" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                            <path d="M18 8L24 12L30 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+                            <path d="M18 20L24 24L30 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+                            <path d="M18 32L24 36L30 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+                        </svg>
+                        <p>Your translation results will appear here</p>
+                        <span>Upload a file or paste sequences to get started</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="section-header">
+            <h2>Powerful <span class="gradient-text">Features</span></h2>
+            <p>Everything you need for quick sequence analysis, right in your browser.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon feature-icon-1">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3>Instant Translation</h3>
+                <p>Translate DNA and RNA sequences to amino acids in milliseconds — all processing happens client-side.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon feature-icon-2">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2V8H20M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3>CSV Import</h3>
+                <p>Batch-translate sequences by uploading CSV files with drag-and-drop or file picker support.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon feature-icon-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3>GC Content Analysis</h3>
+                <p>Automatically calculate GC content percentage for each sequence with visual indicators.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon feature-icon-4">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 1L21 5L17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11V9C3 7.93913 3.42143 6.92172 4.17157 6.17157C4.92172 5.42143 5.93913 5 7 5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 23L3 19L7 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 13V15C21 16.0609 20.5786 17.0783 19.8284 17.8284C19.0783 18.5786 18.0609 19 17 19H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3>Reverse Complement</h3>
+                <p>Generate the reverse complement of any DNA or RNA sequence, preserving the original alphabet.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon feature-icon-5">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3>FASTA Export</h3>
+                <p>Download your translated sequences in standard FASTA format for downstream bioinformatics workflows.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon feature-icon-6">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3>100% Private</h3>
+                <p>No data ever leaves your browser. All sequence analysis is performed entirely client-side.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <svg class="footer-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="14" stroke="url(#logo-grad-f)" stroke-width="2" fill="none"/>
+                    <path d="M10 10 C10 22, 22 22, 22 10" stroke="url(#logo-grad-f)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M10 22 C10 10, 22 10, 22 22" stroke="url(#logo-grad-f)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad-f" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#818cf8"/>
+                            <stop offset="100%" stop-color="#6ee7b7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>BioTranslate</span>
+            </div>
+            <p class="footer-tagline">Open-source sequence translation tool. Built for researchers, by researchers.</p>
+            <div class="footer-divider"></div>
+            <p class="footer-copy">&copy; 2026 BioTranslate. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
